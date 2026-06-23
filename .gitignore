@@ -1,0 +1,8 @@
+data/candidates.jsonl
+data/indexes/
+.env
+__pycache__/
+*.pyc
+*.pkl
+*.index
+submission.csv
