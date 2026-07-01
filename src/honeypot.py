@@ -5,6 +5,18 @@ data/README.docx: "~80 honeypots with subtly impossible profiles").
 Honeypots aren't bad-fit candidates -- they're profiles that couldn't
 exist in reality. Each check below looks for a specific kind of internal
 impossibility rather than anything related to job fit.
+
+Known gap, found via hand-labeling (see src/eval.py): CAND_0000031 scored
+74.4 (would-be top-5) but was hand-labeled 0 because its Uber/Transportation
+role description is a verbatim copy of its food-delivery role's description
+("discovery feed" content makes no sense for that industry). This module
+does not detect narrative inconsistency across career_history entries --
+only structural/numeric impossibilities. A detector wasn't built for this:
+duplicate descriptions occur in 36% of the full 100k pool (a synthetic-data
+generation artifact, not a rare trap), and most of those are presumably
+harmless template reuse rather than fabrication. Distinguishing the two
+would need a content-level industry-contradiction check, which risks being
+its own fragile heuristic rather than a real fix.
 """
 
 from datetime import datetime

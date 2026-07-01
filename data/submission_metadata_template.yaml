@@ -7,10 +7,10 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "your-team-name-here"  # Used in leaderboard and announcements
+team_name: "Harsh Singh"  # Used in leaderboard and announcements
 
 primary_contact:
-  name: "Full Name"
+  name: "Harsh Singh"                # Used for all organizer communication
   email: "primary@example.com"   # Used for all organizer communication
   phone: "+91-XXXXXXXXXX"        # Used for top-50 / top-10 outreach
 
@@ -18,9 +18,7 @@ team_members:
   - name: "Member 1 Full Name"
     email: "member1@example.com"
     role: "ML Engineer"          # Optional, e.g. "Team Lead", "Backend", "Data"
-  - name: "Member 2 Full Name"
-    email: "member2@example.com"
-    role: "Data Engineer"
+
   # Add more members as needed; solo participants list just one member
 
 # ============================================================================
@@ -43,7 +41,7 @@ reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submi
 # Compute environment
 # ============================================================================
 compute:
-  platform: "MacBook Pro M2"                    # Or: "AWS EC2 c5.4xlarge", "Local Linux box", etc.
+  platform: "MacBook Pro M2 Pro"                    # Or: "AWS EC2 c5.4xlarge", "Local Linux box", etc.
   cpu_cores: 8                                  # Number of CPU cores used
   ram_gb: 16                                    # Available RAM in GB
   python_version: "3.11.4"                      # python --version

@@ -15,6 +15,15 @@ _SKILL_WEIGHTS = {
     "expert": 1.0,
 }
 
+_GENERIC_ROLE_WORDS = {
+    "engineer", "manager", "specialist", "officer", "lead", "senior",
+    "staff", "junior", "scientist", "analyst", "developer", "architect",
+}
+
+# Pure consulting/services shops named explicitly in this JD as a
+# disqualifier when someone's *entire* career has been spent at one.
+_CONSULTING_FIRMS = {"tcs", "infosys", "wipro", "accenture", "cognizant", "capgemini"}
+
 _WORK_MODE_COMPAT = {
     # (jd_work_mode, candidate_preferred_work_mode) -> compatibility 0-1
     ("remote", "remote"): 1.0,
@@ -88,7 +97,14 @@ def _title_career_fit_score(candidate, jd_requirements):
     if not jd_titles:
         return 100.0
 
-    jd_title_tokens = [set(t.split()) for t in jd_titles]
+    # Generic role words ("engineer", "manager", ...) are stripped before
+    # comparing titles -- otherwise any two "X Engineer" titles share that
+    # word and look similar regardless of domain (a Civil Engineer and an
+    # ML Engineer both contain "engineer"). Only domain words like "ml",
+    # "nlp", or "vision" should count as a real signal.
+    jd_title_tokens = [
+        set(t.split()) - _GENERIC_ROLE_WORDS for t in jd_titles
+    ]
 
     def title_similarity(title):
         title = _normalize(title)
@@ -96,7 +112,9 @@ def _title_career_fit_score(candidate, jd_requirements):
             return 0.0
         if title in jd_titles:
             return 1.0
-        title_tokens = set(title.split())
+        title_tokens = set(title.split()) - _GENERIC_ROLE_WORDS
+        if not title_tokens:
+            return 0.0
         best = 0.0
         for tokens in jd_title_tokens:
             if not tokens:
@@ -111,7 +129,26 @@ def _title_career_fit_score(candidate, jd_requirements):
     history_titles = [h.get("title", "") for h in candidate.get("career_history", [])]
     history_score = max((title_similarity(t) for t in history_titles), default=0.0)
 
-    return 100 * (0.7 * current_score + 0.3 * history_score)
+    score = 100 * (0.7 * current_score + 0.3 * history_score)
+
+    if _is_consulting_only_career(candidate):
+        score *= 0.5
+
+    return score
+
+
+def _is_consulting_only_career(candidate):
+    """Checks whether every role in the candidate's career history was at
+    a pure IT-services/consulting firm (TCS, Infosys, Wipro, Accenture,
+    Cognizant, Capgemini). This JD explicitly disqualifies consulting-only
+    careers but says prior product-company experience is fine -- so this
+    only trips when there's no such experience anywhere in the history,
+    and it's a 0.5x penalty rather than a hard zero per the JD's wording.
+    """
+    history = candidate.get("career_history", [])
+    if not history:
+        return False
+    return all(_normalize(role.get("company", "")) in _CONSULTING_FIRMS for role in history)
 
 
 def _experience_fit_score(candidate, jd_requirements):
@@ -218,13 +255,22 @@ def score_candidate(candidate, jd_requirements):
     mind or be worth a speculative outreach, so they shouldn't be
     indistinguishable from a true zero-fit candidate.
     """
+    skill = _skill_match_score(candidate, jd_requirements)
+
     weighted_sum = (
-        0.35 * _skill_match_score(candidate, jd_requirements)
+        0.35 * skill
         + 0.25 * _title_career_fit_score(candidate, jd_requirements)
         + 0.15 * _experience_fit_score(candidate, jd_requirements)
         + 0.15 * _behavioral_availability_score(candidate)
         + 0.10 * _location_workmode_fit_score(candidate, jd_requirements)
     )
+
+    # A candidate matching almost none of the required skills cannot be
+    # a real fit no matter how available or experienced they are --
+    # cap the total so other components can't compensate for missing
+    # the role's actual hard requirements.
+    if skill < 15.0:
+        weighted_sum = min(weighted_sum, 25.0)
 
     open_to_work = candidate.get("redrob_signals", {}).get("open_to_work_flag", True)
     if not open_to_work:

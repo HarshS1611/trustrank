@@ -1,0 +1,58 @@
+team_name: "Harsh Singh"
+
+primary_contact:
+  name: "Harsh Singh"
+  email: "harshsingh16d@gmail.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Harsh Singh"
+    email: "harshsingh16d@gmail.com"
+    role: "Solo"
+
+github_repo: "https://github.com/HarshS1611/trustrank"
+
+sandbox_link: "https://huggingface.co/spaces/HarshS1611/trustrank"
+
+reproduce_command: "uv run precompute && uv run rank"
+
+compute:
+  platform: "MacBook Pro (Apple Silicon)"
+  cpu_cores: 11
+  ram_gb: 16
+  python_version: "3.13.2"
+  os: "macOS 26.5.0"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 16
+
+ai_tools_used:
+  - "Claude Code"
+
+ai_usage_summary: |
+  Used Claude Code (claude-sonnet-4-6) for architecture design, code generation,
+  and debugging throughout the project. No candidate data was fed to any external LLM.
+  Local Ollama (gemma4:e4b) was used post-ranking to polish reasoning prose, but
+  the model never saw raw candidate records -- only the already-generated reasoning strings.
+
+methodology_summary: |
+  TrustRank uses hybrid retrieval (FAISS dense + BM25 sparse, union of top-1000 from
+  each) to shortlist ~1700 candidates from 100k, then scores each with a deterministic
+  five-component formula: skill match (35%), title/career fit (25%), experience years (15%),
+  behavioral availability (15%), and location/work-mode fit (10%). Skills are weighted by
+  proficiency level (beginner 0.4 to expert 1.0) and endorsement count. Candidates whose
+  entire career is at consulting firms (TCS, Infosys, Wipro, etc.) receive a 0.5x title
+  penalty per the JD's explicit disqualifier. Candidates not open to work are scored at
+  0.4x to suppress them without zeroing them. Five honeypot checks detect impossible
+  profiles (duration mismatches, skill tenure exceeding career length, overlapping current
+  roles, invalid education dates, unassessed skills) and filter them before scoring.
+  Offline precompute (~16 min) builds and caches all indexes; ranking runs in ~12 seconds.
+  Evaluated at NDCG@50 = 0.884 against 43 hand-labeled ground truth judgments.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
