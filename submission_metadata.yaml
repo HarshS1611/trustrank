@@ -12,7 +12,7 @@ team_members:
 
 github_repo: "https://github.com/HarshS1611/trustrank"
 
-sandbox_link: "https://huggingface.co/spaces/HarshS1611/trustrank"
+sandbox_link: "https://trustrank-eb3uczhxua6twdycdbodqs.streamlit.app/"
 
 reproduce_command: "uv run precompute && uv run rank"
 
