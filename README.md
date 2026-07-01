@@ -48,8 +48,8 @@ src/
 app.py                 # Streamlit sandbox (no ML inference, pure scoring)
 data/
   candidates.jsonl           # 100k candidate pool (gitignored)
-  submission_metadata.yaml   # Team and methodology metadata
   validate_submission.py     # Organizer's submission validator
+submission_metadata.yaml     # Team and methodology metadata
 ```
 
 ## Evaluation

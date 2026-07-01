@@ -7,10 +7,10 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "Harsh Singh"  # Used in leaderboard and announcements
+team_name: "Full Name"  # Used in leaderboard and announcements
 
 primary_contact:
-  name: "Harsh Singh"                # Used for all organizer communication
+  name: "Full Name"                # Used for all organizer communication
   email: "primary@example.com"   # Used for all organizer communication
   phone: "+91-XXXXXXXXXX"        # Used for top-50 / top-10 outreach
 
