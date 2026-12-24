@@ -1,7 +1,7 @@
 [project]
 name = "trustrank"
 version = "0.1.0"
-description = "Add your description here"
+description = "Explainable hybrid-retrieval candidate ranker: FAISS + BM25 shortlist, deterministic five-part scoring, honeypot detection"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
@@ -22,6 +22,7 @@ precompute = "src.precompute:main"
 rank = "src.rank:main"
 evaluate = "src.eval:main"
 polish = "src.polish_reasoning:main"
+ablate = "src.ablate:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -29,3 +30,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

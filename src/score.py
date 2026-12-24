@@ -83,7 +83,7 @@ def _skill_match_score(candidate, jd_requirements):
     return 100 * (0.8 * required_score + 0.2 * preferred_score)
 
 
-def _title_career_fit_score(candidate, jd_requirements):
+def _title_career_fit_score(candidate, jd_requirements, consulting_penalty=True):
     """Checks whether the candidate's current and past job titles align
     with the titles the JD is hiring for.
 
@@ -131,7 +131,7 @@ def _title_career_fit_score(candidate, jd_requirements):
 
     score = 100 * (0.7 * current_score + 0.3 * history_score)
 
-    if _is_consulting_only_career(candidate):
+    if consulting_penalty and _is_consulting_only_career(candidate):
         score *= 0.5
 
     return score
@@ -243,7 +243,16 @@ def _location_workmode_fit_score(candidate, jd_requirements):
     return 100 * (0.5 * location_score + 0.5 * work_mode_score)
 
 
-def score_candidate(candidate, jd_requirements):
+DEFAULT_WEIGHTS = {
+    "skill": 0.35,
+    "title": 0.25,
+    "experience": 0.15,
+    "behavioral": 0.15,
+    "location": 0.10,
+}
+
+
+def score_candidate(candidate, jd_requirements, weights=None, consulting_penalty=True):
     """Scores a candidate against a job description's requirements,
     returning a float in [0, 100].
 
@@ -255,14 +264,15 @@ def score_candidate(candidate, jd_requirements):
     mind or be worth a speculative outreach, so they shouldn't be
     indistinguishable from a true zero-fit candidate.
     """
+    w = DEFAULT_WEIGHTS if weights is None else weights
     skill = _skill_match_score(candidate, jd_requirements)
 
     weighted_sum = (
-        0.35 * skill
-        + 0.25 * _title_career_fit_score(candidate, jd_requirements)
-        + 0.15 * _experience_fit_score(candidate, jd_requirements)
-        + 0.15 * _behavioral_availability_score(candidate)
-        + 0.10 * _location_workmode_fit_score(candidate, jd_requirements)
+        w["skill"] * skill
+        + w["title"] * _title_career_fit_score(candidate, jd_requirements, consulting_penalty)
+        + w["experience"] * _experience_fit_score(candidate, jd_requirements)
+        + w["behavioral"] * _behavioral_availability_score(candidate)
+        + w["location"] * _location_workmode_fit_score(candidate, jd_requirements)
     )
 
     # A candidate matching almost none of the required skills cannot be

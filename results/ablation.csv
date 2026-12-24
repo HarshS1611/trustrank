@@ -1,0 +1,12 @@
+variant,ndcg@10,ndcg@50,labeled_in_top100,strong_fits_in_top100,strong_fit_recall,not_a_fit_in_top100,overlap_with_full
+full system,0.835,0.887,84,67,0.957,1,100
+without skill score,0.922,0.927,72,57,0.814,1,80
+without title score,0.841,0.958,26,18,0.257,1,26
+without experience score,0.835,0.888,80,64,0.914,1,86
+without behavioral score,0.805,0.875,76,60,0.857,1,87
+without location score,0.896,0.889,81,64,0.914,1,92
+FAISS-only retrieval,0.835,0.899,68,55,0.786,1,79
+BM25-only retrieval,0.835,0.887,74,57,0.814,1,87
+dense similarity only (no scoring),1.0,0.997,32,26,0.371,1,34
+no honeypot filter,0.835,0.887,84,67,0.957,1,99
+no consulting penalty,0.835,0.887,84,67,0.957,1,100

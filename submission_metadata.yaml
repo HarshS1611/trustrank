@@ -3,7 +3,6 @@ team_name: "Harsh Singh"
 primary_contact:
   name: "Harsh Singh"
   email: "harshsingh16d@gmail.com"
-  phone: "+91-7380574434"
 
 team_members:
   - name: "Harsh Singh"
@@ -48,7 +47,7 @@ methodology_summary: |
   profiles (duration mismatches, skill tenure exceeding career length, overlapping current
   roles, invalid education dates, unassessed skills) and filter them before scoring.
   Offline precompute (~16 min) builds and caches all indexes; ranking runs in ~12 seconds.
-  Evaluated at NDCG@50 = 0.884 against 43 hand-labeled ground truth judgments.
+  Evaluated at NDCG@50 = 0.887 on the 84 hand-labeled candidates in the top 100 (67 of 70 labeled strong fits found).
 
 declarations:
   read_submission_spec: true
